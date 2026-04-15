@@ -38,5 +38,31 @@ O objetivo deste repositório é documentar não apenas o processo de criação 
 
 <br/>
 
+## 🛠️ Solução de Problemas Comuns (Troubleshooting)
+
+Ao desenvolver no ambiente Windows utilizando *Expo*, alguns obstáculos de rede ou permissão podem surgir:
+
+**1. Erro de PSSecurityException (Permissão de Script do PowerShell)**
+Ao tentar usar o `npx expo start`, o PowerShell pode bloquear a execução por conta de políticas de segurança.
+*   **Solução Rápida:** Forçar a execução usando o batch do CMD:
+    ```bash
+    npx.cmd expo start
+    ```
+*   **Solução Permanente:** Autorizar a execução de scripts via PowerShell (em modo Admin ou User local):
+    ```powershell
+    Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+    ```
+
+**2. Celular não conecta ("The internet connection appears to be offline")**
+Isso ocorre porque o Windows ou a rede Wi-Fi está isolando os aparelhos (impedindo a comunicação Local/LAN).
+*   **Solução Windows:** Alterar o Perfil da Rede Wi-Fi (Em Configurações de Wi-Fi) de *Público* para **Particular**.
+*   **Solução iOS:** Verifique em *Ajustes > Expo Go* se a trava **Rede Local** está ativada.
+*   **Solução via Expo (Túnel):** Se não for possível mudar o roteador, faça o Expo enviar seu pacote via internet com a flag de tunnel:
+    ```bash
+    npx.cmd expo start --tunnel
+    ```
+
+---
+
 > **Nota do Desenvolvedor**  
 > *"Foco em design e estabilidade cross-platform. Documentação viva, com andamento gravado."*
